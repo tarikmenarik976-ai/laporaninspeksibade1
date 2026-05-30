@@ -710,7 +710,7 @@ h2{
     </div>
     <div class="btn-lembar31 hidden" id="btn-lmbr31">
         <button onclick="kembalilembar31()">Kembali</button>
-        <button onclick="downloadpdf()">Downloadpdf</button>
+        <button onclick="downloadpdf1()">Downloadpdf</button>
         <button onclick="simpanData()">SimpanFile</button>
     </div>
 
@@ -1082,7 +1082,7 @@ h2{
     </div>
     <div class="btn-lembar32 hidden" id="btn-lmbr32">
         <button onclick="kembalilembar32()">Kembali</button>
-        <button onclick="downloadpdf()">Downloadpdf</button>
+        <button onclick="downloadpdf2()">Downloadpdf</button>
         <button onclick="simpanData()">SimpanFile</button>
     </div>
 
@@ -1447,7 +1447,7 @@ h2{
     </div>
     <div class="btn-lembar33 hidden" id="btn-lmbr33">
         <button onclick="kembalilembar33()">Kembali</button>
-        <button onclick="downloadpdf()">Downloadpdf</button>
+        <button onclick="downloadpdf3()">Downloadpdf</button>
         <button onclick="simpanData()">SimpanFile</button>
     </div>
 
@@ -2128,7 +2128,7 @@ h2{
     </div>
     <div class="btn-lembar34 hidden" id="btn-lmbr34">
         <button onclick="kembalilembar34()">Kembali</button>
-        <button onclick="downloadpdf()">Downloadpdf</button>
+        <button onclick="downloadpdf4()">Downloadpdf</button>
         <button onclick="simpanData()">SimpanFile</button>
     </div>
 
@@ -2435,7 +2435,7 @@ h2{
     </div>
     <div class="btn-lembar35 hidden" id="btn-lmbr35">
         <button onclick="kembalilembar35()">Kembali</button>
-        <button onclick="downloadpdf()">Downloadpdf</button>
+        <button onclick="downloadpdf5()">Downloadpdf</button>
         <button onclick="simpanData()">SimpanFile</button>
     </div>
 
@@ -2705,7 +2705,7 @@ h2{
 
 
     // fungsi download pdf areaprint 1
-    async function downloadpdf(){
+    async function downloadpdf1(){
 
 const { jsPDF } = window.jspdf;
 
@@ -2738,7 +2738,7 @@ pdf.save("Tabel_Inspeksi.pdf");
     }
 
 
-async function downloadpdf(){
+async function downloadpdf2(){
 
 const { jsPDF } = window.jspdf;
 
@@ -2770,6 +2770,101 @@ pdf.addImage(
 pdf.save("Tabel_Inspeksi.pdf");
 }
 
+async function downloadpdf3(){
+
+const { jsPDF } = window.jspdf;
+
+const area = document.getElementById("areaprint2");
+
+const canvas = await html2canvas(area,{
+    scale:2,
+    scrollY:0
+});
+
+const imgData = canvas.toDataURL("image/png");
+
+/* ambil ukuran areaPdf asli */
+const lebarArea = area.offsetWidth;
+const tinggiArea = area.offsetHeight;
+
+/* buat PDF sesuai ukuran areaPdf */
+const pdf = new jsPDF('p','px',[lebarArea, tinggiArea]);
+
+pdf.addImage(
+    imgData,
+    'PNG',
+    0,
+    0,
+    lebarArea,
+    tinggiArea
+);
+
+pdf.save("Tabel_Inspeksi.pdf");
+}
+
+async function downloadpdf4(){
+
+const { jsPDF } = window.jspdf;
+
+const area = document.getElementById("areaprint2");
+
+const canvas = await html2canvas(area,{
+    scale:2,
+    scrollY:0
+});
+
+const imgData = canvas.toDataURL("image/png");
+
+/* ambil ukuran areaPdf asli */
+const lebarArea = area.offsetWidth;
+const tinggiArea = area.offsetHeight;
+
+/* buat PDF sesuai ukuran areaPdf */
+const pdf = new jsPDF('p','px',[lebarArea, tinggiArea]);
+
+pdf.addImage(
+    imgData,
+    'PNG',
+    0,
+    0,
+    lebarArea,
+    tinggiArea
+);
+
+pdf.save("Tabel_Inspeksi.pdf");
+}
+
+async function downloadpdf5(){
+
+const { jsPDF } = window.jspdf;
+
+const area = document.getElementById("areaprint2");
+
+const canvas = await html2canvas(area,{
+    scale:2,
+    scrollY:0
+});
+
+const imgData = canvas.toDataURL("image/png");
+
+/* ambil ukuran areaPdf asli */
+const lebarArea = area.offsetWidth;
+const tinggiArea = area.offsetHeight;
+
+/* buat PDF sesuai ukuran areaPdf */
+const pdf = new jsPDF('p','px',[lebarArea, tinggiArea]);
+
+pdf.addImage(
+    imgData,
+    'PNG',
+    0,
+    0,
+    lebarArea,
+    tinggiArea
+);
+
+pdf.save("Tabel_Inspeksi.pdf");
+}
 // fungsi klik centang
 
 /* =========================
