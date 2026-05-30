@@ -1,0 +1,2880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+
+*{
+    margin: 0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background-image: url(gambar.jpeg);
+    width:100%;
+    height:100vh;
+    no-repeat :center/cover;
+    position:relative;
+    background-size: cover;
+}
+
+
+.hero{
+    width:100%;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+.bg-video {
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:80%;
+    object-fit:cover;
+    z-index:-1;
+    transform: scale(1.5)
+}
+
+
+/* ===== GRADIENT OVERLAY ===== */
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to right,
+        rgba(0,0,0,1) 0%,     /* kiri gelap */
+        rgba(0,0,0,0.9) 20%,
+        rgba(0,0,0,0.6) 40%,
+        rgba(0,0,0,0.3) 55%,
+        rgba(0,0,0,0.1) 65%,
+        rgba(0,0,0,0) 75%    /* kanan transparan */
+    );
+}
+
+/* ================= CONTENT ================= */
+.hero-content{
+    position:relative;
+    z-index:2;
+    height:100vh;
+    display:flex;
+    align-items:flex-start;
+    padding-left:60px;
+    padding-top:250px;
+}
+
+.text-box{
+    width:420px;
+    color:white;
+}
+
+.text-box h1{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.text-box p{
+    font-size:14px;
+    line-height:1.7;
+    color:#ddd;
+}
+
+  nav{
+    background: rgba(30,30,30,0.7);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    position: absolute;
+    top: 0;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:10;    
+}
+
+
+nav ul{
+    list-style: none;
+    display:flex;
+    gap:30px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+}
+
+    .login-container {
+        position:absolute;
+        top:50%;
+        left:50%;
+        transform:translate(-50%,-50%);
+        z-index:5;
+    }
+
+    #menulogin {
+        background: rgba(255,255,255,0.8);
+        backdrop-filter: blur(8px);
+        padding: 80px;
+        width: 400px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+
+ /* Paten jangan di ubah */
+ .box-identitas {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background : rgba(255,255,255,0.8);
+    padding: 60px;
+    backdrop-filter: blur(10px);
+    width: 400px;
+    align-items: center;
+    border-radius: 15px;
+ }
+
+ .box-identitas select,input {
+    width: 200px ;
+    height: 30px;
+    gap: 10px
+ }
+
+ .buttonall button{
+    flex-direction: row;
+    width: 100px;
+    height: 20px;
+    justify-content: space-between;
+
+
+ }
+
+    .klik {
+        cursor: pointer;
+    }
+
+    #areaprint1 {
+        background-color: white;
+        padding: 15px 20px 250px;
+    }
+
+    #areaprint2 {
+        background-color: white;
+        padding: 15px 20px 250px;
+    }
+
+    #areaprint3 {
+        background-color: white;
+        padding: 15px 20px 250px;
+    }
+
+    #areaprint4 {
+        background-color: white;
+        padding: 15px 20px 250px;
+    }
+
+    #areaprint5 {
+        background-color: red;
+        padding: 15px 20px 250px;
+    }
+
+
+    .hidden {
+        display: none;
+    }
+
+    table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+td,th{
+    border:0.5px solid black;
+    padding:5px;
+    text-align:center;
+}
+
+h2{
+    text-align: center;
+}
+
+.number {
+    font-size: 12px;
+    font-style: italic;
+}
+
+.Runway {
+    font-size: 12px;
+    text-align: left;
+}
+
+.right {
+    text-align: center;
+    font-size: 12px;
+}
+
+.bgtabel {
+    background-color: aqua;
+}
+
+.bgtabel-judul {
+    background-color: darkcyan;
+}
+
+</style>
+<body>
+    <div class="login-container">
+
+        <div class="subtitle">
+            
+
+        </div>
+    <div class="menulogin" id="menulogin">
+        <h2>silahkan login</h2>
+        <input type="text" placeholder="masukan id" id="user">
+        <input type="password" placeholder="masukan password" id="pasw">
+        <button onclick="login()">masuk</button>
+    </div>
+    </div>
+
+    <div class="hidden" id="menutama">
+        <nav>
+        <h3 style="color: #ddd;"> WELCOME</h3>
+        <ul>
+            <li><a href="#" onclick="identiti1()">Fasilitas sisi udara</a></li>
+            <li><a href="#" onclick="identiti2()">Fasilitas sisi darat</a></li>
+            <li><a href="#" onclick="identiti3()">Fasilitas pokok non gedung</a></li>
+            <li><a href="#" onclick="identiti4()">Fasilitas gedung</a></li>
+            <li><a href="#" onclick="identiti5()">utilitas area terminal</a></li>
+            
+        </ul>
+        <button onclick="logout()">logout</button>
+        </nav>
+        <div class="hero">
+
+            <video class="bg-video" autoplay muted loop>
+              <source src="0520.mp4" type="video/mp4">
+            </video>
+
+            <div class="hero-content">
+                <div class="text-box">
+                     <h3>UPBU KELAS III BADE</h3>
+                     <br>
+                     <p>Jl. Angkasa No.5, RT.01, Kelurahan Bade, Distrik Edera, Kabupaten Mappi, Provinsi Papua Selatan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Idntitas waktu-->
+    <div class="hidden box-identitas" id="identitas1">
+        <h2>Masukan keterangan Waktu Udara</h2>
+        <select id="hariinput1">
+            <option>Senin</option>
+            <option>Selasa</option>
+            <option>Rabu</option>
+            <option>Kamis</option>
+            <option>Jum at</option>
+            <option>Sabtu</option>
+            <option>Minggu</option>
+        </select>
+        <input type="date" id="tanggalinput1">
+        <input type="time" id="waktuinput1">
+        <input type="text" placeholder="masukan nama petugas" id="petugas11input">
+        <input type="text" placeholder="masukan nama petugas" id="petugas12input">
+        <input type="text" placeholder="masukan nama petugas" id="petugas13input">
+       <div class="buttonall">
+        <button onclick="lanjut1()">lanjut</button>
+        <button onclick="kembali1()">Kembali</button>
+       </div>
+
+    </div>
+
+      <div class="hidden box-identitas" id="identitas2">
+        <h2>Masukan keterangan Waktu darat</h2>
+        <select id="hariinput2">
+            <option>Senin</option>
+            <option>Selasa</option>
+            <option>Rabu</option>
+            <option>Kamis</option>
+            <option>Jum at</option>
+            <option>Sabtu</option>
+            <option>Minggu</option>
+        </select>
+        <input type="date" id="tanggalinput2">
+        <input type="time" id="waktuinput2">
+        <input type="text" placeholder="masukan nama petugas" id="petugas21input">
+        <input type="text" placeholder="masukan nama petugas" id="petugas22input">
+        <input type="text" placeholder="masukan nama petugas" id="petugas23input">
+      <div class="buttonall">
+        <button onclick="lanjut2()">lanjut</button>
+        <button onclick="kembali2()">Kembali</button>
+      </div> 
+    </div>
+
+    <div class="hidden box-identitas" id="identitas3">
+        <h2>Masukan keterangan Waktu pokok dan non gedung</h2>
+        <select id="hariinput3">
+            <option>Senin</option>
+            <option>Selasa</option>
+            <option>Rabu</option>
+            <option>Kamis</option>
+            <option>Jum at</option>
+            <option>Sabtu</option>
+            <option>Minggu</option>
+        </select>
+        <input type="date" id="tanggalinput3">
+        <input type="time" id="waktuinput3">
+        <input type="text" placeholder="masukan nama petugas" id="petugas31input">
+        <input type="text" placeholder="masukan nama petugas" id="petugas32input">
+        <input type="text" placeholder="masukan nama petugas" id="petugas33input">
+      <div class="buttonall">
+        <button onclick="lanjut3()">lanjut</button>
+        <button onclick="kembali3()">Kembali</button>
+      </div>
+    </div>
+
+    <div class="hidden box-identitas" id="identitas4">
+        <h2>Masukan keterangan Waktu pokok dan non gedung</h2>
+        <select id="hariinput4">
+            <option>Senin</option>
+            <option>Selasa</option>
+            <option>Rabu</option>
+            <option>Kamis</option>
+            <option>Jum at</option>
+            <option>Sabtu</option>
+            <option>Minggu</option>
+        </select>
+        <input type="date" id="tanggalinput4">
+        <input type="time" id="waktuinput4">
+        <input type="text" placeholder="masukan nama petugas" id="petugas41input">
+        <input type="text" placeholder="masukan nama petugas" id="petugas42input">
+        <input type="text" placeholder="masukan nama petugas" id="petugas43input">
+       <div class="buttonall">
+        <button onclick="lanjut4()">lanjut</button>
+        <button onclick="kembali4()">Kembali</button>
+       </div>
+    </div>
+
+    <div class="hidden box-identitas" id="identitas5">
+        <h2>Masukan keterangan Waktu pokok dan non gedung</h2>
+        <select id="hariinput5">
+            <option>Senin</option>
+            <option>Selasa</option>
+            <option>Rabu</option>
+            <option>Kamis</option>
+            <option>Jum at</option>
+            <option>Sabtu</option>
+            <option>Minggu</option>
+        </select>
+        <input type="date" id="tanggalinput5">
+        <input type="time" id="waktuinput5">
+        <input type="text" placeholder="masukan nama petugas" id="petugas51input">
+        <input type="text" placeholder="masukan nama petugas" id="petugas52input">
+        <input type="text" placeholder="masukan nama petugas" id="petugas53input">
+       <div class="buttonall">
+        <button onclick="lanjut5()">lanjut</button>
+        <button onclick="kembali5()">Kembali</button>
+       </div>
+    </div>
+
+    
+
+                                  <!-- Tabel mulai dari sini -->
+
+    <!--Tabel Fasilitas sisi udara-->
+    <div class="hidden sisiudara" id="areaprint1">
+        <h2>Fasilitas Sisi Udara</h2>
+        <table>
+             <tr>
+                <th class="number">Hari</th>
+                <th class="number" id="memasukanhari1"></th>
+                <th class="number">Cuaca:</th>
+                <th class="number" colspan="2">Cerah</th>
+                <th class="number klik" colspan="4" onclick="toggle(this)"></th>
+                <th class="number" rowspan="3">Lembar Inspeksi Harian</th>
+            </tr>
+
+             <tr>
+                <th class="number">Tanggal</th>
+                <th class="number" id="memasukantgl1"></th>
+                <th class="number"></th>
+                <th class="number" colspan="2">Mendung</th>
+                <th class="number klik" colspan="4" onclick="toggle(this)"></th>
+            </tr>
+
+             <tr>
+                <th class="number">Waktu</th>
+                <th class="number" id="memasukanwkt1"></th>
+                <th class="number"></th>
+                <th class="number" colspan="2">Hujan</th>
+                <th class="number klik" colspan="4" onclick="toggle(this)"></th>
+            </tr>
+
+             <tr>
+                <th class="number" rowspan="2">No</th>
+                <th class="number" rowspan="2">lokasi/object inspeksi</th>
+                <th class="number" colspan="2">Kondisi</th>
+                <th class="number" colspan="3">Fungsi</th>
+                <th class="number" colspan="2">Perbaikan</th>
+                <th class="number" colspan="2" rowspan="2">Catatan</th>
+            </tr>
+
+            <tr>
+                <th class="number">Bersih</th>
+                <th class="number">Kotor</th>
+                <th class="number">Baik</th>
+                <th class="number">Kurang baik</th>
+                <th class="number">Rusak</th>
+                <th class="number">Sudah</th>
+                <th class="number">Belum</th>
+               
+            </tr>
+            <tr>
+                <th class="number">1</th>
+                <th class="number">2</th>
+                <th class="number">3</th>
+                <th class="number">4</th>
+                <th class="number">5</th>
+                <th class="number">6</th>
+                <th class="number">7</th>
+                <th class="number">8</th>
+                <th class="number">9</th>
+                <th class="number">10</th>
+            </tr>
+             <tr>
+                <th class="number">1</th>
+                <th class="Runway" colspan="8">Landas Pacu (Runway)</th>
+                <th colspan="10" class="number"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">permukaan perkerasan</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">konstruksi perkerasan</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+             <tr>
+             <th class="number"></th>
+             <th class="right">water pounding</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+             <th class="number"></th>
+             <th class="right">FOD</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+             <th class="number"></th>
+             <th class="right">Rubber deposit</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+             <th class="number"></th>
+             <th class="right">Marka</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number">2</th>
+                <th class="Runway" colspan="8">Landas Parkir (Apron)</th>
+                <th colspan="10" class="number"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">permukaan perkerasan</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">konstruksi perkerasan</th>
+             <th class="number" onclick="toggle(this)"></th>
+             <th class="number" onclick="toggle(this)"></th>
+             <th class="number" onclick="toggle(this)"></th>
+             <th class="number" onclick="toggle(this)"></th>
+             <th class="number" onclick="toggle(this)"></th>
+             <th class="number" onclick="toggle(this)"></th>
+             <th class="number" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+             <tr>
+             <th class="number"></th>
+             <th class="right">water pounding</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+             <th class="number"></th>
+             <th class="right">FOD</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+             <th class="number"></th>
+             <th class="right">Rubber deposit</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+             <th class="number"></th>
+             <th class="right">Marka</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+                <th class="number">3</th>
+                <th class="Runway" colspan="8">Drainase</th>
+                <th colspan="10" class="number"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">Konstruksi drainase</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">Aliran drainase</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+             <tr>
+             <th class="number"></th>
+             <th class="right">Rumput/Lumpur</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+                <th class="number">4</th>
+                <th class="Runway" colspan="8">Pagar parimeter</th>
+                <th colspan="10" class="number"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">Sisi udara</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">Sisi darat</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number" colspan="9" contenteditable="true">Keterangan :</th>
+                <th></th>
+            </tr>
+            <tr>
+                <th class="number" colspan="9" contenteditable="true">Nama petugas :</th>
+                <th></th>
+            </tr>
+             <tr>
+                <th class="number">5</th>
+                <th class="right" colspan="2" id="petugas11"></th>
+                <th class="right" colspan="3" id="petugas12"></th>
+                <th class="right" colspan="3" id="petugas13"></th>
+                <th></th>
+            </tr>
+        </table>
+    </div>
+    <div class="btn-lembar31 hidden" id="btn-lmbr31">
+        <button onclick="kembalilembar31()">Kembali</button>
+        <button onclick="downloadpdf()">Downloadpdf</button>
+        <button onclick="simpanData()">SimpanFile</button>
+    </div>
+
+
+    <!--Tabel Fasilitas sisi darat-->
+    <div class="hidden" id="areaprint2">
+        <h2>Fasilitas sisi darat</h2>
+        <table>
+             <tr>
+                <th class="number">Hari</th>
+                <th class="number" id="memasukanhari2"></th>
+                <th class="number">Cuaca:</th>
+                <th class="number" colspan="2">Cerah</th>
+                <th class="number" colspan="4" onclick="toggle(this)"></th>
+                <th class="number" rowspan="3">Lembar Inspeksi Harian</th>
+            </tr>
+
+             <tr>
+                <th class="number">Tanggal</th>
+                <th class="number" id="memasukantgl2"></th>
+                <th class="number"></th>
+                <th class="number" colspan="2">Mendung</th>
+                <th class="number" colspan="4" onclick="toggle(this)"></th>
+            </tr>
+
+             <tr>
+                <th class="number">Waktu</th>
+                <th class="number" id="memasukanwkt2"></th>
+                <th class="number"></th>
+                <th class="number" colspan="2">Hujan</th>
+                <th class="number" colspan="4" onclick="toggle(this)"></th>
+            </tr>
+
+             <tr>
+                <th class="number" rowspan="2">No</th>
+                <th class="number" rowspan="2">lokasi/object inspeksi</th>
+                <th class="number" colspan="2">Kondisi</th>
+                <th class="number" colspan="3">Fungsi</th>
+                <th class="number" colspan="2">Perbaikan</th>
+                <th class="number" colspan="2" rowspan="2">Catatan</th>
+            </tr>
+
+            <tr>
+                <th class="number">Bersih</th>
+                <th class="number">Kotor</th>
+                <th class="number">Baik</th>
+                <th class="number">Kurang baik</th>
+                <th class="number">Rusak</th>
+                <th class="number">Sudah</th>
+                <th class="number">Belum</th>
+               
+            </tr>
+            <tr>
+                <th class="number">1</th>
+                <th class="number">2</th>
+                <th class="number">3</th>
+                <th class="number">4</th>
+                <th class="number">5</th>
+                <th class="number">6</th>
+                <th class="number">7</th>
+                <th class="number">8</th>
+                <th class="number">9</th>
+                <th class="number">10</th>
+            </tr>
+             <tr>
+                <th class="number">1</th>
+                <th class="Runway" colspan="8">Terminal keberangkatan</th>
+                <th colspan="10" class="number"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">Teras depan</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">Ruang tunggu</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+             <tr>
+             <th class="number"></th>
+             <th class="right">Ruang airline</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+             <th class="number"></th>
+             <th class="right">Instalasi Air</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+             <th class="number"></th>
+             <th class="right">Toilet</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number">2</th>
+                <th class="Runway" colspan="8">Terminal kedatangan</th>
+                <th colspan="10" class="number"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">Teras depan</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">Ruang tunggu</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number kklik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+             <tr>
+             <th class="number"></th>
+             <th class="right">Ruang airline</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+             <th class="number"></th>
+             <th class="right">Instalasi Air</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+             <th class="number"></th>
+             <th class="right">Toilet</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+                <th class="number">3</th>
+                <th class="Runway" colspan="8">Gedung kantor</th>
+                <th colspan="10" class="number"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">Kondisi sekitar</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">Teras depan dan belakang</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+             <tr>
+             <th class="number"></th>
+             <th class="right">Instalasi Air</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+             <th class="number"></th>
+             <th class="right">Toilet</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+                <th class="number">4</th>
+                <th class="Runway" colspan="8">Fasilitas dan penunjang lainya</th>
+                <th colspan="10" class="number"></th>
+            </tr>
+            <tr>
+             <th class="number"></th>
+             <th class="right">Gedung PH</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+             <th class="number"></th>
+             <th class="right">Gedung PKP - PK</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+             <th class="number"></th>
+             <th class="right">Area Parkir</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+             <th class="number"></th>
+             <th class="right">Ground tank tandon</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+             <th class="number"></th>
+             <th class="right">Rumah dinas</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+             <th class="number"></th>
+             <th class="right">Saluran terbuka</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+             <th class="number"></th>
+             <th class="right">Taman</th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th class="number klik" onclick="toggle(this)"></th>
+             <th colspan="10" class="number" contenteditable="true"></th>
+            </tr>
+            <tr>
+                <th class="number" colspan="9" contenteditable="true">Keterangan :</th>
+                <th></th>
+            </tr>
+            <tr>
+                <th class="number" colspan="9" contenteditable="true">Nama petugas :</th>
+                <th></th>
+            </tr>
+             <tr>
+                <th class="number">5</th>
+                <th class="right" colspan="2" id="petugas21"></th>
+                <th class="right" colspan="3" id="petugas22"></th>
+                <th class="right" colspan="3" id="petugas23"></th>
+                <th></th>
+            </tr>
+        </table>
+        
+       
+    </div>
+    <div class="btn-lembar32 hidden" id="btn-lmbr32">
+        <button onclick="kembalilembar32()">Kembali</button>
+        <button onclick="downloadpdf()">Downloadpdf</button>
+        <button onclick="simpanData()">SimpanFile</button>
+    </div>
+
+    <!--Tabel pokok non gedung-->
+    <div class="hidden" id="areaprint3">
+        <h2>Fasilitas pokok dan non gedung</h2>
+        <table>
+            <tr>
+                <th class="number Runway">Hari</th>
+                <th class="number" id="memasukanhari3"></th>
+                <th class="number Runway">Cuaca:</th>
+                <th class="number">Cerah</th>
+                <th class="number klik" colspan="5" onclick="toggle(this)"></th>
+                <th class="number" colspan="2" rowspan="3">Lembar inspeksi harian</th>
+               
+               
+            </tr>
+            <tr>
+                <th class="number Runway">Tanggal</th>
+                <th class="number" id="memasukantgl3"></th>
+                <th class="number"></th>
+                <th class="number">Mendung</th>
+                <th class="number klik" colspan="5" onclick="toggle(this)"></th>
+              
+               
+            </tr>
+            <tr>
+                <th class="number Runway">Waktu</th>
+                <th class="number" id="memasukanwkt3"></th>
+                <th class="number"></th>
+                <th class="number">Hujan</th>
+                <th class="number klik" colspan="5" onclick="toggle(this)"></th>
+               
+              
+            </tr>
+            <tr>
+                <th class="number" rowspan="2">No</th>
+                <th class="number" rowspan="2">Object inspeksi</th>
+                <th class="number" colspan="4">Kondisi</th>
+                <th class="number" colspan="3">Perbaikan</th>
+                <th class="number" rowspan="2" >Uraian kerusakan</th>
+                <th class="number" rowspan="2">Kebutuhan perbaikan</th>
+               
+            </tr>
+              <tr>
+                <th class="number">baik</th>
+                <th class="number">Rusak ringan</th>
+                <th class="number">Rusak sedang</th>
+                <th class="number">Rusak berat</th>
+                <th class="number">Sudah</th>
+                <th class="number">Sedang perbaikan</th>
+                <th class="number">Belum</th>
+             
+            </tr>
+            <tr>
+                <th class="number">1</th>
+                <th class="number">2</th>
+                <th class="number">3</th>
+                <th class="number">4</th>
+                <th class="number">5</th>
+                <th class="number">6</th>
+                <th class="number">7</th>
+                <th class="number">8</th>
+                <th class="number">9</th>
+                <th class="number">10</th>
+                <th class="number">11</th>
+            </tr>
+             <tr>
+                <th class="number bgtabel-judul" colspan="9">Fasilitas sisi udara</th>
+                <th class="number bgtabel-judul"></th>
+                <th class="number bgtabel-judul"></th>
+            </tr>
+             <tr>
+                <th class="number bgtabel">1</th>
+                <th class="number Runway bgtabel" colspan="8">Runway</th>
+                <th class="number bgtabel"></th>
+                <th class="number bgtabel"></th>
+            </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number">Lapis permukaan</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number">Struktur perkerasan</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" contenteditable="true"></th>
+                <th class="number klik" contenteditable="true"></th>
+            </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number">Marka</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number">Water pounding</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Saluran Air</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+                <th class="number bgtabel">2</th>
+                <th class="number bgtabel Runway" colspan="8">Apron</th>
+                <th class="number bgtabel"></th>
+                <th class="number bgtabel"></th>
+             </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number">Lapis permukaan</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number">Struktur perkerasan</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number">Marka</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+             
+
+             <tr>
+                <th class="number"></th>
+                <th class="number">Water pounding</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number">Saluran Air</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number">3</th>
+                <th class="number">Pagar parimeter</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number bgtabel-judul" colspan="9">Fasilitas sisi darat</th>
+                <th class="number bgtabel-judul"></th>
+                <th class="number bgtabel-judul"></th>
+            </tr>
+            <tr>
+                <th class="number bgtabel">4</th>
+                <th class="number Runway bgtabel" colspan="8">Non gedung</th>
+                <th class="number bgtabel"></th>
+                <th class="number bgtabel"></th>
+            </tr>
+            <tr>
+                <th class="number"></th>
+                <th class="number">Jalan akses</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+            <tr>
+                <th class="number"></th>
+                <th class="number">Pagar parimeter dan gerbang sisi darat</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+            <tr>
+                <th class="number"></th>
+                <th class="number">Saluran Air</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+            <tr>
+                <th class="number"></th>
+                <th class="number">Parkir kendaraan</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+            <tr>
+                <th class="number bgtabel">5</th>
+                <th class="number Runway bgtabel" colspan="8">Menara toren</th>
+                <th class="number bgtabel"></th>
+                <th class="number bgtabel"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Kondisi struktur bawah</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Kondisi struktur atas</th>
+                <th class="numbe klikr" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Kondisi toren</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number simpan" contenteditable="true"></th>
+                <th class="number simpan" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number Runway" colspan="9">Petugas inspeksi :</th>
+                <th class="number" colspan="2" rowspan="2"></th>
+            </tr>
+
+            <tr>
+                <th class="number R">6</th>
+                <th class="number" colspan="3" id="petugas31"></th>
+                <th class="number" colspan="3" id="petugas32"></th>
+                <th class="number" colspan="2" id="petugas33"></th>
+            </tr>
+        </table>
+
+    </div>
+    <div class="btn-lembar33 hidden" id="btn-lmbr33">
+        <button onclick="kembalilembar33()">Kembali</button>
+        <button onclick="downloadpdf()">Downloadpdf</button>
+        <button onclick="simpanData()">SimpanFile</button>
+    </div>
+
+    <!--Tabel fasilitas gedung-->
+    <div class="hidden" id="areaprint4">
+        <h2>Fasilitas gedung</h2>
+        <table>
+            <tr>
+                <th class="number Runway">Hari</th>
+                <th class="number" id="memasukanhari4" colspan="2"></th>
+                <th class="number Runway">Cuaca:</th>
+                <th class="number">Cerah</th>
+                <th class="number klik" colspan="5" onclick="toggle(this)"></th>
+                <th class="number" colspan="2" rowspan="3">Lembar inspeksi harian</th>
+               
+               
+            </tr>
+            <tr>
+                <th class="number Runway">Tanggal</th>
+                <th class="number" id="memasukantgl4" colspan="2"></th>
+                <th class="number"></th>
+                <th class="number">Mendung</th>
+                <th class="number klik" colspan="5" onclick="toggle(this)"></th>
+              
+               
+            </tr>
+            <tr>
+                <th class="number Runway">Waktu</th>
+                <th class="number" id="memasukanwkt4" colspan="2"></th>
+                <th class="number"></th>
+                <th class="number">Hujan</th>
+                <th class="number klik" colspan="5" onclick="toggle(this)"></th>
+               
+              
+            </tr>
+            <tr>
+                <th class="number" rowspan="2">No</th>
+                <th class="number" colspan="2" rowspan="2">Object inspeksi</th>
+                <th class="number" colspan="4">Kondisi</th>
+                <th class="number" colspan="3">Perbaikan</th>
+                <th class="number" rowspan="2" >Uraian kerusakan</th>
+                <th class="number" rowspan="2">Kebutuhan perbaikan</th>
+               
+            </tr>
+              <tr>
+                <th class="number">baik</th>
+                <th class="number">Rusak ringan</th>
+                <th class="number">Rusak sedang</th>
+                <th class="number">Rusak berat</th>
+                <th class="number">Sudah</th>
+                <th class="number">Sedang perbaikan</th>
+                <th class="number">Belum</th>
+             
+            </tr>
+            <tr>
+                <th class="number">1</th>
+                <th class="number">2</th>
+                <th class="number">3</th>
+                <th class="number">4</th>
+                <th class="number">5</th>
+                <th class="number">6</th>
+                <th class="number">7</th>
+                <th class="number">8</th>
+                <th class="number">9</th>
+                <th class="number">10</th>
+                <th class="number">11</th>
+                <th class="number">11</th>
+            </tr>
+    
+             <tr>
+                <th class="number bgtabel">1</th>
+                <th class="number Runway bgtabel" colspan="">Terminal</th>
+                <th class="number bgtabel">Atap</th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+            </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Plafon</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Struktur bangunan</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Jendela dan pintu</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Lantai</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+             <tr>
+                <th class="number bgtabel">2</th>
+                <th class="number bgtabel Runway" colspan="">Bangunan administrasi dan perkantoran</th>
+                <th class="number bgtabel">Atap</th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+             </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Plafon</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Struktur bangunan</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Jendela dan pintu</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="numbe klikr" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+             
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Lantai</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+            <tr>
+                <th class="number bgtabel">3</th>
+                <th class="number bgtabel Runway" colspan="">Pos Jaga</th>
+                <th class="number bgtabel">Atap</th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+             </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Plafon</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Struktur bangunan</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Jendela dan pintu</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+             
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Lantai</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+            
+            <tr>
+                <th class="number bgtabel">4</th>
+                <th class="number bgtabel Runway" colspan="">Gedung PH</th>
+                <th class="number bgtabel">Atap</th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+             </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Plafon</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Struktur bangunan</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Jendela dan pintu</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+             
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Lantai</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number bgtabel">5</th>
+                <th class="number bgtabel Runway" colspan="">Gedung PKP - PK</th>
+                <th class="number bgtabel">Atap</th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+             </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Plafon</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Struktur bangunan</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Jendela dan pintu</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+             
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Lantai</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number bgtabel">6</th>
+                <th class="number bgtabel Runway" colspan="">Gedung AAB</th>
+                <th class="number bgtabel">Atap</th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+             </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Plafon</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Struktur bangunan</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Jendela dan pintu</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+             
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Lantai</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number bgtabel">7</th>
+                <th class="number bgtabel Runway" colspan="">Gedung bahan bakar</th>
+                <th class="number bgtabel">Atap</th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+             </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Plafon</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Struktur bangunan</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Jendela dan pintu</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+             
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Lantai</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number bgtabel">8</th>
+                <th class="number bgtabel Runway" colspan="">Rumah dinas</th>
+                <th class="number bgtabel">Atap</th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik " onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel klik" onclick="toggle(this)"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+                <th class="number bgtabel" contenteditable="true"></th>
+             </tr>
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Plafon</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Struktur bangunan</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Jendela dan pintu</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+             
+
+             <tr>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number">Lantai</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+                <th class="number" contenteditable="true"></th>
+             </tr>
+
+            <tr>
+                <th class="number Runway" colspan="9">Petugas inspeksi :</th>
+                <th class="number" colspan="3" rowspan="2"></th>
+            </tr>
+
+            <tr>
+                <th class="number R">6</th>
+                <th class="number" colspan="3" id="petugas41"></th>
+                <th class="number" colspan="3" id="petugas42"></th>
+                <th class="number" colspan="3" id="petugas43"></th>
+            </tr>
+        </table>
+    </div>
+    <div class="btn-lembar34 hidden" id="btn-lmbr34">
+        <button onclick="kembalilembar34()">Kembali</button>
+        <button onclick="downloadpdf()">Downloadpdf</button>
+        <button onclick="simpanData()">SimpanFile</button>
+    </div>
+
+
+    <!--Tabel utilitas terminal-->
+    <div class="hidden" id="areaprint5">
+        <h2>Fasilitas utilitas terminal</h2>
+        <table>
+            <tr>
+                <th class="number Runway">Hari</th>
+                <th class="number" id="memasukanhari5"></th>
+                <th class="number">Cuaca</th>
+                <th class="number">Cerah</th>
+                <th class="number" colspan="3" onclick="toggle(this)"></th>
+                <th class="number" colspan="2" rowspan="3">Laporan inspeksi harian</th>
+            </tr>
+
+            <tr>
+                <th class="number Runway">Tanggal</th>
+                <th class="number" id="memasukantgl5"></th>
+                <th class="number"></th>
+                <th class="number">Mendung</th>
+                <th class="number" colspan="3" onclick="toggle(this)"></th>
+            </tr>
+
+            <tr>
+                <th class="number Runway">Waktu</th>
+                <th class="number" id="memasukanwkt5"></th>
+                <th class="number"></th>
+                <th class="number">Hujan</th>
+                <th class="number" colspan="3" onclick="toggle(this)"></th>
+            </tr>
+
+            <tr>
+                <th class="number" rowspan="2">NO</th>
+                <th class="number" rowspan="2">object inspeksi</th>
+                <th class="number" colspan="2">Kebersihan</th>
+                <th class="number" colspan="4">Kondisi</th>
+                <th class="number" rowspan="2">Keterangan</th>
+            </tr>
+
+             <tr>
+                <th class="number">kotor</th>
+                <th class="number">Bersih</th>
+                <th class="number">Baik</th>
+                <th class="number">Rusak ringan</th>
+                <th class="number">Rusak sedang</th>
+                <th class="number">Rusak berat</th>
+            </tr>
+
+            <tr>
+                <th class="number">1</th>
+                <th class="number">2</th>
+                <th class="number">3</th>
+                <th class="number">4</th>
+                <th class="number">5</th>
+                <th class="number">6</th>
+                <th class="number">7</th>
+                <th class="number">8</th>
+                <th class="number">9</th>
+            </tr>
+
+            <tr>
+                <th class="number bgtabel-judul" colspan="9">Terminal keberangkatan</th>
+            </tr>
+
+            <tr>
+                <th class="number bgtabel">1</th>
+                <th class="number Runway bgtabel" colspan="8">Toilet</th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Pintu</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Sistem air bersih</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Washtafle</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Keran air</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Tempat sampah</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">WC duduk</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">WC jongkok</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="numberklik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr> 
+
+            <tr>
+                <th class="number bgtabel">2</th>
+                <th class="number Runway bgtabel" colspan="8">Ruang tunggu</th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Kursi</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)">/th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Kursi roda</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number bgtabel">3</th>
+                <th class="number Runway bgtabel" colspan="8">Teras depan</th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Kursi</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number bgtabel-judul" colspan="9">Termina kedatangan</th>
+            </tr>
+
+            <tr>
+                <th class="number bgtabel">4</th>
+                <th class="number Runway bgtabel"  colspan="8">Toilet</th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Pintu</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Sistem air bersih</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Keran air</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">WC jongkok</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">WC duduk</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number bgtabel">5</th>
+                <th class="number Runway bgtabel" colspan="8">Ruang kedatangan</th>
+            </tr>
+
+            <tr>
+                <th class="number"></th>
+                <th class="number">Kursi</th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik" onclick="toggle(this)"></th>
+                <th class="number klik onclick="toggle(this)"></th>
+                <th class="number" contenteditable="true"></th>
+            </tr>
+
+            <tr>
+                <th class="number Runway" colspan="9">Petugas inspeksi</th>
+            </tr>
+
+            <tr>
+                <th class="number">6</th>
+                <th class="number" id="petugas51"></th>
+                <th class="number" id="petugas52"></th>
+                <th class="number" id="petugas53"></th>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number"></th>
+                <th class="number"></th>
+            </tr>
+        </table>
+    </div>
+    <div class="btn-lembar35 hidden" id="btn-lmbr35">
+        <button onclick="kembalilembar35()">Kembali</button>
+        <button onclick="downloadpdf()">Downloadpdf</button>
+        <button onclick="simpanData()">SimpanFile</button>
+    </div>
+
+    
+</body>
+
+<script>
+
+    /* Login system */
+    function login() {
+        var id = document.getElementById("user").value
+        var pw = document.getElementById("pasw").value
+
+        if(id=="bangland"&&pw=="bangland"){
+            document.getElementById("menulogin").classList.add("hidden")
+            document.getElementById("menutama").classList.remove("hidden")
+        }else{
+            alert("username salah")
+        }
+    }
+
+    /*System tombol menu utama*/
+
+    function identiti1 () {
+        document.getElementById("menutama").classList.add("hidden")
+        document.getElementById("identitas1").classList.remove("hidden")
+
+    }
+
+      function identiti2 () {
+        document.getElementById("menutama").classList.add("hidden")
+        document.getElementById("identitas2").classList.remove("hidden")
+    }
+
+    function identiti3 () {
+        document.getElementById("menutama").classList.add("hidden")
+        document.getElementById("identitas3").classList.remove("hidden")
+    }
+
+    function identiti4 () {
+        document.getElementById("menutama").classList.add("hidden")
+        document.getElementById("identitas4").classList.remove("hidden")
+    }
+
+    function identiti5 () {
+        document.getElementById("menutama").classList.add("hidden")
+        document.getElementById("identitas5").classList.remove("hidden")
+    }
+
+    /*system tombol logout*/
+    function logout() {
+        location.reload();
+    }
+
+    /*system tombol Kembali*/
+    function kembali1() {
+        document.getElementById("identitas1").classList.add("hidden")
+        document.getElementById("menutama").classList.remove("hidden")
+    }
+
+    function kembali2() {
+        document.getElementById("identitas2").classList.add("hidden")
+        document.getElementById("menutama").classList.remove("hidden")
+    }
+
+    function kembali3() {
+        document.getElementById("identitas3").classList.add("hidden")
+        document.getElementById("menutama").classList.remove("hidden")
+    }
+
+    function kembali4() {
+        document.getElementById("identitas4").classList.add("hidden")
+        document.getElementById("menutama").classList.remove("hidden")
+    }
+
+    function kembali5() {
+        document.getElementById("identitas5").classList.add("hidden")
+        document.getElementById("menutama").classList.remove("hidden")
+    }
+
+    /*system tombol lanjut*/
+
+    function lanjut1() {
+
+        /* fungsi masuk ke laman form inspeksi*/
+        document.getElementById("identitas1").classList.add("hidden")
+        document.getElementById("areaprint1").classList.remove("hidden")
+        
+        document.getElementById("memasukanhari1").innerText =
+        document.getElementById("hariinput1").value
+
+        document.getElementById("memasukantgl1").innerText =
+        document.getElementById("tanggalinput1").value
+
+        document.getElementById("memasukanwkt1").innerText =
+        document.getElementById("waktuinput1").value
+
+        document.getElementById("petugas11").innerText =
+        document.getElementById("petugas11input").value
+
+        document.getElementById("petugas12").innerText =
+        document.getElementById("petugas12input").value
+
+        document.getElementById("petugas13").innerText =
+        document.getElementById("petugas13input").value
+
+        /*fungsi tombol kembali dan download*/
+        document.getElementById("btn-lmbr31").classList.remove("hidden")
+
+
+    }
+
+     function lanjut2() {
+        
+        document.getElementById("memasukanhari2").innerText =
+        document.getElementById("hariinput2").value
+
+        document.getElementById("memasukantgl2").innerText =
+        document.getElementById("tanggalinput2").value
+
+        document.getElementById("memasukanwkt2").innerText =
+        document.getElementById("waktuinput2").value
+
+        document.getElementById("petugas21").innerText =
+        document.getElementById("petugas21input").value
+
+        document.getElementById("petugas22").innerText =
+        document.getElementById("petugas22input").value
+
+        document.getElementById("petugas23").innerText =
+        document.getElementById("petugas23input").value
+
+        /* fungsi masuk ke laman form inspeksi*/
+        document.getElementById("identitas2").classList.add("hidden")
+        document.getElementById("areaprint2").classList.remove("hidden")
+
+        /*fungsi tombol kembali dan download*/
+        document.getElementById("btn-lmbr32").classList.remove("hidden")
+
+    }
+
+      function lanjut3() {
+        
+        document.getElementById("memasukanhari3").innerText =
+        document.getElementById("hariinput3").value
+
+        document.getElementById("memasukantgl3").innerText =
+        document.getElementById("tanggalinput3").value
+
+        document.getElementById("memasukanwkt3").innerText =
+        document.getElementById("waktuinput3").value
+
+        document.getElementById("petugas31").innerText =
+        document.getElementById("petugas31input").value
+
+        document.getElementById("petugas32").innerText =
+        document.getElementById("petugas32input").value
+
+        document.getElementById("petugas33").innerText =
+        document.getElementById("petugas33input").value
+
+        /* fungsi masuk ke laman form inspeksi*/
+        document.getElementById("identitas3").classList.add("hidden")
+        document.getElementById("areaprint3").classList.remove("hidden")
+
+        /*fungsi tombol kembali dan download*/
+        document.getElementById("btn-lmbr33").classList.remove("hidden")
+
+    }
+
+    function lanjut4() {
+        
+        document.getElementById("memasukanhari4").innerText =
+        document.getElementById("hariinput4").value
+
+        document.getElementById("memasukantgl4").innerText =
+        document.getElementById("tanggalinput4").value
+
+        document.getElementById("memasukanwkt4").innerText =
+        document.getElementById("waktuinput4").value
+
+        document.getElementById("petugas41").innerText =
+        document.getElementById("petugas41input").value
+
+        document.getElementById("petugas42").innerText =
+        document.getElementById("petugas42input").value
+
+        document.getElementById("petugas43").innerText =
+        document.getElementById("petugas43input").value
+
+        /* fungsi masuk ke laman form inspeksi*/
+        document.getElementById("identitas4").classList.add("hidden")
+        document.getElementById("areaprint4").classList.remove("hidden")
+
+        /*fungsi tombol kembali dan download*/
+        document.getElementById("btn-lmbr34").classList.remove("hidden")
+
+    }
+
+     function lanjut5() {
+        
+        document.getElementById("memasukanhari5").innerText =
+        document.getElementById("hariinput5").value
+
+        document.getElementById("memasukantgl5").innerText =
+        document.getElementById("tanggalinput5").value
+
+        document.getElementById("memasukanwkt5").innerText =
+        document.getElementById("waktuinput5").value
+
+        document.getElementById("petugas51").innerText =
+        document.getElementById("petugas51input").value
+
+        document.getElementById("petugas52").innerText =
+        document.getElementById("petugas52input").value
+
+        document.getElementById("petugas53").innerText =
+        document.getElementById("petugas53input").value
+
+        /* fungsi masuk ke laman form inspeksi*/
+        document.getElementById("identitas5").classList.add("hidden")
+        document.getElementById("areaprint5").classList.remove("hidden")
+
+        /*fungsi tombol kembali dan download*/
+        document.getElementById("btn-lmbr35").classList.remove("hidden")
+
+    }
+
+    /*fungsi tombol kembali laman form inspeksi*/
+
+    function kembalilembar31() {
+
+        document.getElementById("areaprint1").classList.add("hidden")
+        document.getElementById("identitas1").classList.remove("hidden")
+        document.getElementById("btn-lmbr31").classList.add("hidden")
+    }
+
+    function kembalilembar32() {
+
+        document.getElementById("areaprint2").classList.add("hidden")
+        document.getElementById("identitas2").classList.remove("hidden")
+        document.getElementById("btn-lmbr32").classList.add("hidden")
+    }
+
+    function kembalilembar33() {
+
+        document.getElementById("areaprint3").classList.add("hidden")
+        document.getElementById("identitas3").classList.remove("hidden")
+        document.getElementById("btn-lmbr33").classList.add("hidden")
+    }
+
+    function kembalilembar34() {
+
+        document.getElementById("areaprint4").classList.add("hidden")
+        document.getElementById("identitas4").classList.remove("hidden")
+        document.getElementById("btn-lmbr34").classList.add("hidden")
+    }
+
+    function kembalilembar35() {
+
+        document.getElementById("areaprint5").classList.add("hidden")
+        document.getElementById("identitas5").classList.remove("hidden")
+        document.getElementById("btn-lmbr35").classList.add("hidden")
+    }
+
+    /* untuk supaya text yang kita input tersimpan namun terbatas yaaaa, harus reset per minggu dengan cara hapus riwayat*/
+
+
+    // fungsi download pdf areaprint 1
+    async function downloadpdf(){
+
+const { jsPDF } = window.jspdf;
+
+const area = document.getElementById("areaprint1");
+
+const canvas = await html2canvas(area,{
+    scale:2,
+    scrollY:0
+});
+
+const imgData = canvas.toDataURL("image/png");
+
+/* ambil ukuran areaPdf asli */
+const lebarArea = area.offsetWidth;
+const tinggiArea = area.offsetHeight;
+
+/* buat PDF sesuai ukuran areaPdf */
+const pdf = new jsPDF('p','px',[lebarArea, tinggiArea]);
+
+pdf.addImage(
+    imgData,
+    'PNG',
+    0,
+    0,
+    lebarArea,
+    tinggiArea
+);
+
+pdf.save("Tabel_Inspeksi.pdf");
+    }
+
+
+async function downloadpdf(){
+
+const { jsPDF } = window.jspdf;
+
+const area = document.getElementById("areaprint2");
+
+const canvas = await html2canvas(area,{
+    scale:2,
+    scrollY:0
+});
+
+const imgData = canvas.toDataURL("image/png");
+
+/* ambil ukuran areaPdf asli */
+const lebarArea = area.offsetWidth;
+const tinggiArea = area.offsetHeight;
+
+/* buat PDF sesuai ukuran areaPdf */
+const pdf = new jsPDF('p','px',[lebarArea, tinggiArea]);
+
+pdf.addImage(
+    imgData,
+    'PNG',
+    0,
+    0,
+    lebarArea,
+    tinggiArea
+);
+
+pdf.save("Tabel_Inspeksi.pdf");
+}
+
+// fungsi klik centang
+
+/* =========================
+   FUNGSI CENTANG
+========================= */
+
+function toggle(kotak){
+
+    if(kotak.innerHTML == "✓"){
+        kotak.innerHTML = "";
+        kotak.classList.remove("checked");
+    }else{
+        kotak.innerHTML = "✓";
+        kotak.classList.add("checked");
+    }
+
+    simpanData();
+}
+
+
+/* =========================
+   SIMPAN SEMUA DATA
+========================= */
+
+function simpanData(){
+
+    /* simpan semua kotak centang */
+    let semuaKlik = document.querySelectorAll(".klik");
+
+    semuaKlik.forEach(function(kotak,index){
+
+        localStorage.setItem(
+            "centang-"+index,
+            kotak.innerHTML
+        );
+
+    });
+
+
+    /* simpan semua catatan */
+    let semuaCatatan = document.querySelectorAll('[contenteditable="true"]');
+
+    semuaCatatan.forEach(function(catatan,index){
+
+        localStorage.setItem(
+            "catatan-"+index,
+            catatan.innerHTML
+        );
+
+    });
+
+}
+
+
+/* =========================
+   LOAD DATA SAAT HALAMAN DIBUKA
+========================= */
+
+window.onload = function(){
+
+    /* tampilkan kembali centang */
+    let semuaKlik = document.querySelectorAll(".klik");
+
+    semuaKlik.forEach(function(kotak,index){
+
+        let dataCentang = localStorage.getItem("centang-"+index);
+
+        if(dataCentang){
+            kotak.innerHTML = dataCentang;
+            kotak.classList.add("checked");
+        }
+
+    });
+
+
+    /* tampilkan kembali catatan */
+    let semuaCatatan = document.querySelectorAll('[contenteditable="true"]');
+
+    semuaCatatan.forEach(function(catatan,index){
+
+        let dataCatatan = localStorage.getItem("catatan-"+index);
+
+        if(dataCatatan){
+            catatan.innerHTML = dataCatatan;
+        }
+
+    });
+
+
+    /* auto save saat mengetik */
+    semuaCatatan.forEach(function(catatan){
+
+        catatan.addEventListener("input",function(){
+
+            simpanData();
+
+        });
+
+    });
+
+}
+
+
+</script>
+<!-- Library PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</html>
